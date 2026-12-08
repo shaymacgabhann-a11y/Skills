@@ -1,6 +1,6 @@
 # ScalePad Skills
 
-Shareable AI skills that automate tasks and workflows in ScalePad Lifecycle Manager. Each skill is a folder with a `SKILL.md` file: plain instructions that an AI client loads when a request matches. Skills work with any client that supports the Agent Skills format, including Claude (Claude.ai, Claude Desktop, Claude Code) and OpenAI Codex.
+Shareable AI skills that automate tasks and workflows in ScalePad Lifecycle Manager and ControlMap. Each skill is a folder with a `SKILL.md` file: plain instructions that an AI client loads when a request matches. Skills work with any client that supports the Agent Skills format, including Claude (Claude.ai, Claude Desktop, Claude Code) and OpenAI Codex.
 
 ## Skills
 
@@ -8,13 +8,14 @@ Shareable AI skills that automate tasks and workflows in ScalePad Lifecycle Mana
 | --- | --- | --- |
 | [scalepad-assessment-evaluator](skills/scalepad-assessment-evaluator/SKILL.md) | Answers Lifecycle Manager assessment questions (for example, the Technology Alignment Assessment) from live ScalePad evidence, and leaves an internal comment explaining every answer. | Yes: selected criteria and internal comments |
 | [lm-microsoft-license-renewals](skills/lm-microsoft-license-renewals/SKILL.md) | Lists a client's Microsoft licenses with seat counts and expiration dates, flags renewals, trials and unassigned seats, and writes a customer-facing renewal summary. | No: read-only |
+| [cm-vendor-due-diligence](skills/cm-vendor-due-diligence/SKILL.md) | Researches a vendor's public SOC 2, SOC 3, ISO 27001, terms, DPA and other trust documents, adds them as links on a client's ControlMap vendor, and answers the vendor's Quick Assessment with sourced notes. Includes a script to attach the PDFs, since the MCP can't upload files. | Yes: vendor links and Quick Assessment answers (documents via the bundled script or the UI) |
 
 ## Before you start
 
 These skills read and write your ScalePad data, so your AI client needs a connection to ScalePad first.
 
 1. Connect the ScalePad MCP server in your AI client, using an API key from your ScalePad account.
-2. Check that the client can see your Lifecycle Manager data, for example by asking it to list your clients.
+2. Check that the client can see your Lifecycle Manager or ControlMap data, for example by asking it to list your clients.
 3. For skills that write data, try them first on a test or demo client and review the results before you use them on real client records.
 
 ## Install
@@ -29,6 +30,10 @@ claude plugin marketplace add shaymacgabhann-a11y/Skills
 
 ```bash
 claude plugin install lifecycle-manager-skills@scalepad-skills
+```
+
+```bash
+claude plugin install controlmap-skills@scalepad-skills
 ```
 
 Or copy a single skill folder into `~/.claude/skills/` (just for you) or `.claude/skills/` in a project (shared with that project).
