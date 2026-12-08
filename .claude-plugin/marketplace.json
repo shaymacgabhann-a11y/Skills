@@ -4,7 +4,7 @@
     "name": "Shay MacGabhann"
   },
   "metadata": {
-    "description": "Shareable AI skills for automating ScalePad Lifecycle Manager tasks and workflows",
+    "description": "Shareable AI skills for automating ScalePad Lifecycle Manager and ControlMap tasks and workflows",
     "version": "0.1.0"
   },
   "plugins": [
@@ -16,6 +16,15 @@
       "skills": [
         "./skills/scalepad-assessment-evaluator",
         "./skills/lm-microsoft-license-renewals"
+      ]
+    },
+    {
+      "name": "controlmap-skills",
+      "description": "Skills that automate ControlMap compliance workflows through the ScalePad MCP server",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/cm-vendor-due-diligence"
       ]
     }
   ]
