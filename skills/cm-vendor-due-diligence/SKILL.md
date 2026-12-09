@@ -18,6 +18,7 @@ When the evidence is weaker than the question asks for, answer Partial and say e
 - The ScalePad MCP server, connected with an API key that can see the client in ControlMap. Writing answers and links needs Compliance Manager or Super Admin on that client.
 - Web access, to read the vendor's pages and download its PDFs.
 - A shell, to download files and (optionally) run `scripts/upload_vendor_documents.sh`.
+- Optional: a browser tool such as Claude in Chrome, to attach documents through the ControlMap UI.
 
 ## Calling the ControlMap vendor operations
 
@@ -102,8 +103,9 @@ Add one link per document or page, skipping any URL already on the vendor. Put t
 
 The MCP can't upload files (see above), so attach them one of these ways:
 
-1. **ControlMap UI:** open the client's vendor and drag the PDFs onto its Documents section.
-2. **The bundled script:** `scripts/upload_vendor_documents.sh` calls the upload endpoint with the user's own API key. Give the user the command to run themselves, filled in with the client ID, vendor code and file paths:
+1. **ControlMap UI, by hand:** open the client's vendor, click **Upload Documents**, choose **My Device** in the panel that opens, pick the PDFs and click **Upload**. The panel takes files up to 20 MB each.
+2. **ControlMap UI, through a browser tool** (for example Claude in Chrome, where the user is already signed in): follow the same route. If the ControlMap address gives a 404, sign in at app.scalepad.com and open ControlMap from the product launcher. Watch out for one trap: the vendor page already has a hidden file input before you open the panel, and it is the vendor **logo** uploader. It accepts PNG and JPEG only, so a PDF sent there fails with "Only PNG and JPEG images are supported" and nothing is saved. Click **Upload Documents** first; the document file input only appears inside that panel, and that is the one to send the files to. Then click **Upload**.
+3. **The bundled script:** `scripts/upload_vendor_documents.sh` calls the upload endpoint with the user's own API key. Give the user the command to run themselves, filled in with the client ID, vendor code and file paths:
 
    ```bash
    SCALEPAD_API_KEY=... bash scripts/upload_vendor_documents.sh <client_id> <vendor_code> <file.pdf> [more files...]
